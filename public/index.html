@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Chat with Username</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div id="chat-box">
+    <h2>First select your username</h2>
+    <input id="username" placeholder="Enter your name" style="
+          border: none;
+          width: 300px;
+          height: 30px;
+          border-radius: 25px;
+          padding-left: 10px;
+        " />
+    <button id="set-username">Start Chat</button>
+
+    <div id="chat" style="display: none">
+      <ul id="messages"></ul>
+      <form id="chat-form">
+        <input id="message" autocomplete="off" placeholder="Type a message..." style="
+              border-radius: 25px;
+              border: none;
+              box-shadow: 0 2px 10px rgb(0, 0, 0);
+              padding-left: 10px;
+              width: 300px;
+              height: 30px;
+            " />
+        <button style="box-shadow: 0 2px 10px rgb(0, 0, 0)">Send</button>
+
+        <button type="button" id="file-btn" style="box-shadow: 0 2px 10px rgb(0, 0, 0)">
+          File
+        </button>
+        <input type="file" id="file-input" accept="image/*" style="display: none" />
+      </form>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script>
+    const socket = io();
+    const usernameInput = document.getElementById("username");
+    const setUsernameBtn = document.getElementById("set-username");
+    const chatSection = document.getElementById("chat");
+    const form = document.getElementById("chat-form");
+    const input = document.getElementById("message");
+    const messages = document.getElementById("messages");
+
+    const fileBtn = document.getElementById("file-btn");
+    const fileInput = document.getElementById("file-input");
+
+    setUsernameBtn.addEventListener("click", () => {
+      const username = usernameInput.value.trim();
+      if (username) {
+        socket.emit("set username", username);
+        chatSection.style.display = "block";
+        usernameInput.disabled = true;
+        setUsernameBtn.disabled = true;
+      }
+    });
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (input.value) {
+        socket.emit("chat message", input.value);
+        input.value = "";
+      }
+    });
+
+    fileBtn.addEventListener("click", () => {
+      fileInput.click();
+    });
+    fileInput.addEventListener("change", () => {
+      const file = fileInput.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function (event) {
+          const fileData = event.target.result;
+          socket.emit("file message", fileData);
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    socket.on("chat message", (data) => {
+      const li = document.createElement("li");
+      li.textContent = `${data.user}: ${data.text}`;
+      messages.appendChild(li);
+      messages.scrollTop = messages.scrollHeight;
+    });
+
+    socket.on("file message", (data) => {
+      const li = document.createElement("li");
+      const usernameSpan = document.createElement("span");
+      usernameSpan.textContent = `${data.user}: `;
+      const img = document.createElement("img");
+      img.src = data.text;
+      img.style.maxWidth = "200px";
+      img.style.display = "block";
+      li.appendChild(usernameSpan);
+      li.appendChild(img);
+      messages.appendChild(li);
+      messages.scrollTop = messages.scrollHeight;
+    });
+  </script>
+</body>
+
+</html>

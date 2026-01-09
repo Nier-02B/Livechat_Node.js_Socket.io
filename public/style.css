@@ -1,0 +1,100 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 20px;
+  background-color: #2f2f2f;
+}
+
+#chat-box {
+  max-width: 600px;
+  margin: 0 auto;
+  background-color: rgb(139, 139, 139);
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 2px 10px white;
+}
+
+
+#username::placeholder {
+  text-align: center;
+}
+
+#message::placeholder {
+  padding-left: 10px;
+}
+
+h2 {
+  margin-top: 0;
+  color: #333;
+}
+
+
+input[type="text"] {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-size: 16px;
+  margin-bottom: 10px;
+  box-sizing: border-box;
+}
+
+button {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+button:hover {
+  background-color: #0056b3;
+}
+
+button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+#chat {
+  margin-top: 20px;
+}
+
+#messages {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+  height: 300px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  padding: 10px;
+  background-color: #f9f9f9;
+  margin-bottom: 10px;
+  box-shadow: 0 2px 10px white;
+}
+
+#messages li {
+  padding: 5px 0;
+  border-bottom: 1px solid #eee;
+}
+
+#messages li:last-child {
+  border-bottom: none;
+}
+
+#chat-form {
+  display: flex;
+  gap: 10px;
+}
+
+#chat-form input {
+  flex: 1;
+  margin-bottom: 0;
+}
+
+#chat-form button {
+  flex-shrink: 0;
+}
